@@ -1,0 +1,15 @@
+{
+  "name": "booknote",
+  "version": "1.0.0",
+  "description": "把 AI 助手接到「本土社會心理數位資源」：用你的帳號讀文章，並以草稿提出修改。草稿要有人在網站上採用才會生效。",
+  "author": {
+    "name": "本土社會心理數位資源"
+  },
+  "homepage": "https://booknote-mu.vercel.app/connect",
+  "privacyPolicyUrl": "https://booknote-mu.vercel.app/privacy",
+  "keywords": [
+    "notes",
+    "co-editing",
+    "mcp"
+  ]
+}

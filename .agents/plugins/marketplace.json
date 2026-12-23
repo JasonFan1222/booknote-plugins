@@ -1,0 +1,20 @@
+{
+  "name": "booknote-plugins",
+  "interface": {
+    "displayName": "本土社會心理數位資源"
+  },
+  "plugins": [
+    {
+      "name": "booknote",
+      "source": {
+        "source": "local",
+        "path": "./codex/booknote"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

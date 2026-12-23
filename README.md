@@ -1,0 +1,111 @@
+# 「本土社會心理數位資源」的 AI 助手外掛
+
+讓 Claude、Codex、Antigravity 接到「本土社會心理數位資源」，用你自己的帳號讀文章，並以**草稿**提出修改。
+
+- AI 讀得到的範圍和你本人一樣；它讀不到你的私人筆記與釘選。
+- AI **不能直接改任何內容**。它送出的是草稿，要有人在網站上看過差異、按「採用」才會生效。
+- 文章每次被改動，舊的內容都會留在版本紀錄，可以還原。
+- 只有負責某個專區的編輯與管理員，他們的 AI 才能在那個專區提草稿；其他人的 AI 只能閱讀。
+
+所有程式連的是同一個位址：
+
+```
+https://booknote-mu.vercel.app/api/mcp
+```
+
+第一次連線時，程式會開瀏覽器請你登入網站並按「同意連線」。網站的「設定 › 連接 AI 助手」有同樣的說明，也可以在那裡撤銷已經同意過的程式。
+
+每一種程式都有兩種做法：**只加連線**（最簡單，一定可行），或**安裝外掛**（連線之外多一份使用說明，教 AI 怎麼讀文章、怎麼提草稿）。
+
+## Claude（網頁版、桌面版）
+
+打開「Connectors（連接器）」設定 → **Add custom connector** → 貼上上面的位址 → 照畫面登入並同意。
+
+## Claude Code
+
+只加連線：
+
+```bash
+claude mcp add --transport http booknote https://booknote-mu.vercel.app/api/mcp
+```
+
+然後在 Claude Code 裡輸入 `/mcp`，選 booknote 登入。
+
+安裝外掛（這個儲存庫本身就是一個外掛市集）：
+
+```bash
+claude plugin marketplace add JasonFan1222/booknote-plugins
+claude plugin install booknote@booknote-plugins
+```
+
+裝好後同樣用 `/mcp` 登入。使用說明的技能叫 `/booknote:coedit`，Claude 也會在你提到這個網站的文章時自己套用。
+
+## Codex
+
+只加連線：
+
+```bash
+codex mcp add booknote --url https://booknote-mu.vercel.app/api/mcp
+codex mcp login booknote
+```
+
+（或把 `codex/config.toml` 的內容加進 `~/.codex/config.toml`，再執行第二行登入。）
+
+加上使用說明，把技能複製到 Codex 找得到的位置：
+
+```bash
+git clone https://github.com/JasonFan1222/booknote-plugins.git
+mkdir -p ~/.agents/skills
+cp -R booknote-plugins/skills/booknote-coedit ~/.agents/skills/
+```
+
+外掛包在 `codex/booknote/`，市集檔在 `.agents/plugins/marketplace.json`：
+
+```bash
+codex plugin marketplace add JasonFan1222/booknote-plugins
+```
+
+再到 Plugins Directory 安裝 booknote。
+
+## Antigravity
+
+只加連線：**Plugins › Installed › MCP Servers › Add MCP Server（＋）› Custom**，在 Server URL 貼上上面的位址，按 Continue、Add，再按 **Authenticate**。瀏覽器登入並同意後會顯示一組授權碼，貼回 Antigravity 按 Submit。
+
+用命令列的話：
+
+```bash
+agy mcp add --type http booknote https://booknote-mu.vercel.app/api/mcp
+```
+
+或把 `antigravity/mcp_config.json` 的內容併入 `~/.gemini/config/mcp_config.json`。
+
+加上使用說明（和 Codex 用同一份技能，放在同一個位置）：
+
+```bash
+git clone https://github.com/JasonFan1222/booknote-plugins.git
+mkdir -p ~/.agents/skills
+cp -R booknote-plugins/skills/booknote-coedit ~/.agents/skills/
+```
+
+外掛包在 `antigravity/booknote/`：
+
+```bash
+git clone https://github.com/JasonFan1222/booknote-plugins.git
+agy plugin install ./booknote-plugins/antigravity/booknote
+```
+
+## 這個儲存庫裡有什麼
+
+| 路徑 | 給誰用 |
+| --- | --- |
+| `.claude-plugin/marketplace.json`、`claude/booknote/` | Claude Code 的市集與外掛 |
+| `.agents/plugins/marketplace.json`、`codex/booknote/`、`codex/config.toml` | Codex 的市集、外掛與設定片段 |
+| `antigravity/booknote/`、`antigravity/mcp_config.json` | Antigravity 的外掛與設定片段 |
+| `skills/booknote-coedit/` | 單獨的使用說明（Codex 與 Antigravity 都讀 `~/.agents/skills`） |
+
+這裡只有「怎麼連」與「怎麼用」的說明，沒有任何帳號、金鑰或文章內容。能讀到什麼、能不能提草稿，完全由你在網站上的帳號決定。
+
+## 驗證狀態
+
+- Claude Code 的外掛與市集：通過 `claude plugin validate`。
+- Codex 與 Antigravity 的外掛包：依各自的官方文件撰寫。如果安裝外掛遇到問題，請改用上面「只加連線」的做法，那是各家文件記載的標準方式。

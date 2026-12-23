@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "booknote": {
+      "serverUrl": "https://booknote-mu.vercel.app/api/mcp"
+    }
+  }
+}
