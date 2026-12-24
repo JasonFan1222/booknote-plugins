@@ -5,6 +5,7 @@
 - **只有網站的編輯與管理員能用。** 其他帳號的 AI 連不進來。
 - AI 只碰得到你能編輯的專區（你自己負責的，或被指派共同編寫的）。你只能閱讀的專區、你的私人筆記與釘選，它都讀不到。
 - AI **不能直接改任何內容**。它送出的是草稿，要有人在網站上看過差異、按「採用」才會生效。
+- 草稿可以有**文字顏色、底色、底線**，也可以附**你電腦裡的圖片**（PNG、JPEG、WebP、GIF，一張最多 4 MB）。圖片在草稿被採用之前，只有能編輯那個專區的人看得到。
 - 文章每次被改動，舊的內容都會留在版本紀錄，可以還原。
 
 所有程式連的是同一個位址：
@@ -93,6 +94,17 @@ cp -R booknote-plugins/skills/booknote-coedit ~/.agents/skills/
 git clone https://github.com/JasonFan1222/booknote-plugins.git
 agy plugin install ./booknote-plugins/antigravity/booknote
 ```
+
+## 上傳圖片的條件
+
+AI 要能在你的電腦上執行指令，才能把圖片檔傳上去：Claude Code、Codex、Antigravity 可以；Claude 網頁版不一定可以。傳不了的時候，文字草稿照樣能送，圖片在採用後自己到編輯畫面放。
+
+## 已經裝過的人怎麼更新
+
+只加連線的不用做任何事。如果看不到 `attach_images` 這個工具，把程式關掉重開。
+
+- Claude Code：`claude plugin marketplace update booknote-plugins`，再執行 `claude plugin update booknote@booknote-plugins`。
+- Codex、Antigravity：在 `booknote-plugins` 資料夾執行 `git pull`，再把 `skills/booknote-coedit` 重新複製一次。
 
 ## 這個儲存庫裡有什麼
 
