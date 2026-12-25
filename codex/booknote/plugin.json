@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "booknote",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "把 AI 助手接到「本土社會心理數位資源」：用你的帳號讀文章，並以草稿提出修改。草稿要有人在網站上採用；編輯作者採用後，還要送審通過才會公開。",
   "author": {
     "name": "本土社會心理數位資源"
