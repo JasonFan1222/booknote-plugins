@@ -115,7 +115,7 @@ AI 要能在你的電腦上執行指令，才能把圖片檔傳上去：Claude C
 | `antigravity/booknote/`、`antigravity/mcp_config.json` | Antigravity 的外掛與設定片段 |
 | `skills/booknote-coedit/` | 單獨的使用說明（Codex 與 Antigravity 都讀 `~/.agents/skills`） |
 
-這裡只有「怎麼連」與「怎麼用」的說明，沒有任何帳號、金鑰或文章內容。能不能連線、讀得到哪些文章，完全由你在網站上的帳號與權限決定。
+這裡只有「怎麼連」與「怎麼用」的說明，沒有任何帳號、金鑰或文章內容。
 
 ## 驗證狀態
 
