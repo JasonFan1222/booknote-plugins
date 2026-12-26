@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "socialpsyproknowshare": {
+      "type": "http",
+      "url": "https://socialpsyproknowshare.org/api/mcp"
+    }
+  }
+}

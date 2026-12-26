@@ -1,14 +1,14 @@
 {
-  "name": "booknote-plugins",
-  "description": "「本土社會心理數位資源」的 AI 助手外掛：讀文章、以草稿提出修改。",
+  "name": "socialpsyproknowshare-plugins",
+  "description": "「本土社會心理專業資源」的 AI 助手外掛：讀文章、以草稿提出修改。",
   "owner": {
-    "name": "本土社會心理數位資源"
+    "name": "本土社會心理專業資源"
   },
   "plugins": [
     {
-      "name": "booknote",
-      "source": "./claude/booknote",
-      "description": "把 AI 助手接到「本土社會心理數位資源」：用你的帳號讀文章，並以草稿提出修改。草稿要有人在網站上採用；編輯作者採用後，還要送審通過才會公開。"
+      "name": "socialpsyproknowshare",
+      "source": "./claude/socialpsyproknowshare",
+      "description": "把 AI 助手接到「本土社會心理專業資源」：用你的帳號讀文章，並以草稿提出修改。草稿要有人在網站上採用；編輯作者採用後，還要送審通過才會公開。"
     }
   ]
 }

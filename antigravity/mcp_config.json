@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "booknote": {
-      "serverUrl": "https://booknote-mu.vercel.app/api/mcp"
+    "socialpsyproknowshare": {
+      "serverUrl": "https://socialpsyproknowshare.org/api/mcp"
     }
   }
 }

@@ -1,14 +1,14 @@
 {
-  "name": "booknote-plugins",
+  "name": "socialpsyproknowshare-plugins",
   "interface": {
-    "displayName": "本土社會心理數位資源"
+    "displayName": "本土社會心理專業資源"
   },
   "plugins": [
     {
-      "name": "booknote",
+      "name": "socialpsyproknowshare",
       "source": {
         "source": "local",
-        "path": "./codex/booknote"
+        "path": "./codex/socialpsyproknowshare"
       },
       "policy": {
         "installation": "AVAILABLE",

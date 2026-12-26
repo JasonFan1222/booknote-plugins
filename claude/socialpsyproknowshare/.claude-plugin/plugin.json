@@ -1,0 +1,15 @@
+{
+  "name": "socialpsyproknowshare",
+  "version": "1.2.0",
+  "description": "把 AI 助手接到「本土社會心理專業資源」：用你的帳號讀文章，並以草稿提出修改。草稿要有人在網站上採用；編輯作者採用後，還要送審通過才會公開。",
+  "author": {
+    "name": "本土社會心理專業資源"
+  },
+  "homepage": "https://socialpsyproknowshare.org/connect",
+  "privacyPolicyUrl": "https://socialpsyproknowshare.org/privacy",
+  "keywords": [
+    "notes",
+    "co-editing",
+    "mcp"
+  ]
+}
