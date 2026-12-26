@@ -1,12 +1,12 @@
 # 「本土社會心理專業資源」的 AI 助手外掛
 
-讓網站的編輯作者把 Claude、Codex、Antigravity 接到「本土社會心理專業資源」，讀自己能修改的文章，並以**草稿**提出修改。
+讓網站的編輯作者把 Claude、Codex、Antigravity 接到「本土社會心理專業資源」，讀自己能修改的筆記卡片，並以**草稿**提出修改。
 
 - **只有編輯作者與網站管理者能用。** 其他帳號的 AI 連不進來。
-- AI 只讀得到你能修改的文章（你自己寫的、被授權共同編輯的；專區管理者是整個專區的，網站管理者是全部）。你只能閱讀的文章、修訂與審核紀錄、你的私人筆記與釘選，它都讀不到。
-- AI **不能直接改任何內容**。它送出的是草稿，要有人在網站上看過差異、按「採用」。已發布的文章，編輯作者採用後會成為一份修訂，送審通過才會更新；網站管理者採用後會馬上更新。新文章採用後是還沒發布的草稿，編輯作者要送審，網站管理者可以直接發布。
-- 草稿可以有**文字顏色、底色、底線**，也可以附**你電腦裡的圖片**（PNG、JPEG、WebP、GIF，一張最多 4 MB）。草稿被採用之前，修改既有文章的圖片，只有能修改那篇文章的人看得到；新文章的圖片，只有送出的人、那個專區的專區管理者和網站管理者看得到。
-- 文章每次被改動，舊的內容都會留在版本紀錄，可以還原。
+- AI 只讀得到你能修改的筆記卡片（你自己寫的、被授權共同編輯的；專區管理者是整個專區的，網站管理者是全部）。你只能閱讀的筆記卡片、修訂與審核紀錄、你的私人筆記與釘選，它都讀不到。
+- AI **不能直接改任何內容**。它送出的是草稿，要有人在網站上看過差異、按「採用」。已發布的筆記卡片，編輯作者採用後會成為一份修訂，送審通過才會更新；網站管理者採用後會馬上更新。新筆記卡片採用後是還沒發布的草稿，編輯作者要送審，網站管理者可以直接發布。
+- 草稿可以有**文字顏色、底色、底線**，也可以附**你電腦裡的圖片**（PNG、JPEG、WebP、GIF，一張最多 4 MB）。草稿被採用之前，修改既有筆記卡片的圖片，只有能修改那張筆記卡片的人看得到；新筆記卡片的圖片，只有送出的人、那個專區的專區管理者和網站管理者看得到。
+- 筆記卡片每次被改動，舊的內容都會留在版本紀錄，可以還原。
 
 所有程式連的是同一個位址：
 
@@ -16,84 +16,82 @@ https://socialpsyproknowshare.org/api/mcp
 
 第一次連線時，程式會開瀏覽器請你登入網站並按「同意連線」。網站的「設定 › 連接 AI 助手」有同樣的說明，也可以在那裡撤銷已經同意過的程式。
 
-每一種程式都有兩種做法：**只加連線**（最簡單，一定可行），或**安裝外掛**（連線之外多一份使用說明，教 AI 怎麼讀文章、怎麼提草稿）。
+只要做你在用的那一種程式。**安裝外掛**是建議的做法：除了連線，還多一份教 AI 怎麼用的說明。裝不起來，再用最下面的「只加連線」。
 
-## Claude（網頁版、桌面版）
+外掛本身免費，不用註冊 GitHub 帳號。
 
-打開「Connectors（連接器）」設定 → **Add custom connector** → 貼上上面的位址 → 照畫面登入並同意。
+## 安裝
 
-## Claude Code
+### Claude 桌面版（不用打指令）
 
-只加連線：
+1. 打開 **Customize › Plugins**，按 **Add marketplace**。
+2. 貼上這個網址：
 
-```bash
-claude mcp add --transport http socialpsyproknowshare https://socialpsyproknowshare.org/api/mcp
-```
+   ```
+   https://github.com/JasonFan1222/socialpsyproknowshare-plugins
+   ```
 
-然後在 Claude Code 裡輸入 `/mcp`，選 socialpsyproknowshare 登入。
+3. 安裝裡面的 socialpsyproknowshare。
+4. 點開這個外掛，到 **Connectors** 按連接，登入網站並按「同意連線」。
 
-安裝外掛（這個儲存庫本身就是一個外掛市集）：
+### Claude Code
+
+打開終端機，一次貼一行：
 
 ```bash
 claude plugin marketplace add JasonFan1222/socialpsyproknowshare-plugins
 claude plugin install socialpsyproknowshare@socialpsyproknowshare-plugins
 ```
 
-裝好後同樣用 `/mcp` 登入。使用說明的技能叫 `/socialpsyproknowshare:coedit`，Claude 也會在你提到這個網站的文章時自己套用。
+接著打開 Claude Code，輸入 `/mcp`，選 socialpsyproknowshare 登入。使用說明的技能叫 `/socialpsyproknowshare:coedit`，Claude 也會在你提到這個網站的筆記卡片時自己套用。
 
-## Codex
+### Codex
 
-只加連線：
-
-```bash
-codex mcp add socialpsyproknowshare --url https://socialpsyproknowshare.org/api/mcp
-codex mcp login socialpsyproknowshare
-```
-
-（或把 `codex/config.toml` 的內容加進 `~/.codex/config.toml`，再執行第二行登入。）
-
-加上使用說明，把技能複製到 Codex 找得到的位置：
-
-```bash
-git clone https://github.com/JasonFan1222/socialpsyproknowshare-plugins.git
-mkdir -p ~/.agents/skills
-cp -R socialpsyproknowshare-plugins/skills/socialpsyproknowshare-coedit ~/.agents/skills/
-```
-
-外掛包在 `codex/socialpsyproknowshare/`，市集檔在 `.agents/plugins/marketplace.json`：
+打開終端機，一次貼一行。最後一行會打開瀏覽器請你登入：
 
 ```bash
 codex plugin marketplace add JasonFan1222/socialpsyproknowshare-plugins
+codex plugin add socialpsyproknowshare@socialpsyproknowshare-plugins
+codex mcp login socialpsyproknowshare
 ```
 
-再到 Plugins Directory 安裝 socialpsyproknowshare。
+### Antigravity
 
-## Antigravity
-
-只加連線：**Plugins › Installed › MCP Servers › Add MCP Server（＋）› Custom**，在 Server URL 貼上上面的位址，按 Continue、Add，再按 **Authenticate**。瀏覽器登入並同意後會顯示一組授權碼，貼回 Antigravity 按 Submit。
-
-用命令列的話：
+打開終端機，貼上這一行：
 
 ```bash
-agy mcp add --type http socialpsyproknowshare https://socialpsyproknowshare.org/api/mcp
+agy plugin install https://github.com/JasonFan1222/socialpsyproknowshare-plugins/tree/main/antigravity/socialpsyproknowshare
 ```
 
-或把 `antigravity/mcp_config.json` 的內容併入 `~/.gemini/config/mcp_config.json`。
+接著輸入 `agy` 打開程式，輸入 `/plugin`，在 **Installed** 展開 socialpsyproknowshare，選 **Sign in**。
 
-加上使用說明（和 Codex 用同一份技能，放在同一個位置）：
+### 確認有沒有接好
 
-```bash
-git clone https://github.com/JasonFan1222/socialpsyproknowshare-plugins.git
-mkdir -p ~/.agents/skills
-cp -R socialpsyproknowshare-plugins/skills/socialpsyproknowshare-coedit ~/.agents/skills/
-```
+對 AI 說這句話，看得到筆記卡片的名稱就成功了：
 
-外掛包在 `antigravity/socialpsyproknowshare/`：
+> 列出我在本土社會心理專業資源可以修改的筆記卡片
 
-```bash
-git clone https://github.com/JasonFan1222/socialpsyproknowshare-plugins.git
-agy plugin install ./socialpsyproknowshare-plugins/antigravity/socialpsyproknowshare
-```
+## 只加連線（外掛裝不起來時）
+
+- **Claude 網頁版、桌面版**：打開「Connectors（連接器）」設定 → **Add custom connector** → 貼上上面的位址 → 登入並同意。
+- **Claude Code**：執行下面這一行，再用 `/mcp` 登入。
+
+  ```bash
+  claude mcp add --transport http socialpsyproknowshare https://socialpsyproknowshare.org/api/mcp
+  ```
+
+- **Codex**：
+
+  ```bash
+  codex mcp add socialpsyproknowshare --url https://socialpsyproknowshare.org/api/mcp
+  codex mcp login socialpsyproknowshare
+  ```
+
+- **Antigravity**：**Plugins › Installed › MCP Servers › Add MCP Server（＋）› Custom**，在 Server URL 貼上上面的位址，按 Continue、Add，再按 **Authenticate**。瀏覽器登入並同意後會顯示一組授權碼，貼回 Antigravity 按 Submit。命令列的做法是下面這一行，再輸入 `/mcp` 選 Authenticate：
+
+  ```bash
+  agy mcp add --type http socialpsyproknowshare https://socialpsyproknowshare.org/api/mcp
+  ```
 
 ## 上傳圖片的條件
 
@@ -101,8 +99,12 @@ AI 要能在你的電腦上執行指令，才能把圖片檔傳上去：Claude C
 
 ## 已經裝過的人怎麼更新
 
+- Claude 桌面版：在 Plugins 頁對這個來源按 **Check for updates**。
 - Claude Code：`claude plugin marketplace update socialpsyproknowshare-plugins`，再執行 `claude plugin update socialpsyproknowshare@socialpsyproknowshare-plugins`。
-- Codex、Antigravity：在 `socialpsyproknowshare-plugins` 資料夾執行 `git pull`，再把 `skills/socialpsyproknowshare-coedit` 重新複製一次。
+- Codex：`codex plugin marketplace upgrade socialpsyproknowshare-plugins`，再執行一次 `codex plugin add socialpsyproknowshare@socialpsyproknowshare-plugins`。
+- Antigravity：`agy plugin uninstall socialpsyproknowshare`，再照上面安裝一次。
+
+1.2.0 在 Codex 讀不到連線，在 Antigravity 不能提議新增筆記卡片，1.2.1 修好了，請更新。
 
 只加連線的，如果看不到 `attach_images` 這個工具，把程式關掉重開。
 
@@ -133,9 +135,8 @@ Antigravity 到 **Plugins › Installed › MCP Servers** 刪掉 booknote。複�
 | `antigravity/socialpsyproknowshare/`、`antigravity/mcp_config.json` | Antigravity 的外掛與設定片段 |
 | `skills/socialpsyproknowshare-coedit/` | 單獨的使用說明（Codex 與 Antigravity 都讀 `~/.agents/skills`） |
 
-這裡只有「怎麼連」與「怎麼用」的說明，沒有任何帳號、金鑰或文章內容。
+這裡只有「怎麼連」與「怎麼用」的說明，沒有任何帳號、金鑰或筆記卡片內容。
 
 ## 驗證狀態
 
-- Claude Code 的外掛與市集：通過 `claude plugin validate`。
-- Codex 與 Antigravity 的外掛包：依各自的官方文件撰寫。如果安裝外掛遇到問題，請改用上面「只加連線」的做法，那是各家文件記載的標準方式。
+1.2.1 在 Mac 上實際安裝過 Claude Code、Codex、Antigravity 的外掛，三個都讀得到連線設定。Claude 桌面版的步驟依官方文件撰寫。
